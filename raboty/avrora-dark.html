@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<!--
+  Учебный проект. Салон «Аврора» вымышленный: название, телефон,
+  адрес и отзывы придуманы. Страница сделана как демонстрация вёрстки.
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аврора — салон красоты</title>
+<meta name="description" content="Салон красоты Аврора в Москве: кератиновое выпрямление, стрижки и окрашивание, маникюр, косметология. Вишнёвая улица, 20.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15120F;
+    --ink-70:#4a443e;
+    --ink-45:#8b847c;
+    --paper:#ffffff;
+    --stone:#E7E5E0;
+    --stone-dk:#D6D3CC;
+    --wine:#7A2F3C;
+    --wine-dk:#5E222D;
+    --wrap:1180px;
+    --display:"Oswald","Arial Narrow",Arial,sans-serif;
+    --text:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--text);font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px;width:100%}
+
+  .d{
+    font-family:var(--display);font-weight:500;
+    text-transform:uppercase;letter-spacing:.01em;line-height:.98;
+    margin:0;
+  }
+  .d-xl{font-size:clamp(2.4rem,8.4vw,4.9rem);overflow-wrap:break-word}
+  .d-l{font-size:clamp(1.9rem,5.6vw,3.2rem)}
+  .d-m{font-size:clamp(1.3rem,3.4vw,1.75rem)}
+  .lede{font-size:1.05rem;color:var(--ink-70);max-width:52ch}
+
+  .btn{
+    display:inline-block;font-family:var(--display);font-weight:500;
+    text-transform:uppercase;letter-spacing:.06em;font-size:1rem;
+    padding:16px 30px;text-decoration:none;border:1.5px solid var(--ink);
+    background:var(--ink);color:#fff;transition:.15s;cursor:pointer;
+  }
+  .btn:hover{background:var(--wine);border-color:var(--wine)}
+  .btn-o{background:transparent;color:var(--ink)}
+  .btn-o:hover{background:var(--ink);color:#fff}
+  .btn-l{background:#fff;border-color:#fff;color:var(--ink)}
+  .btn-l:hover{background:var(--wine);border-color:var(--wine);color:#fff}
+
+  /* ---------- шапка ---------- */
+  .top{
+    position:sticky;top:0;z-index:40;background:var(--ink);color:#fff;
+  }
+  .top-in{display:flex;align-items:center;justify-content:space-between;height:58px;gap:18px}
+  .mark{font-family:var(--display);font-size:1.45rem;letter-spacing:.09em;text-transform:uppercase}
+  .mark em{font-style:normal;color:#C08E99}
+  .top nav{display:none;gap:28px;font-size:.92rem}
+  .top nav a{text-decoration:none;color:#cdc7c0}
+  .top nav a:hover{color:#fff}
+  .top .num{font-family:var(--display);font-size:1.08rem;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+  @media(min-width:960px){ .top nav{display:flex} }
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1fr}
+  .hero-l{background:var(--ink);color:#fff;padding:46px 20px 40px}
+  .hero-l .in{max-width:620px;margin-left:auto}
+  .hero h1{color:#fff}
+  .hero h1 .thin{
+    display:block;font-weight:300;color:#A79F97;
+    font-size:.34em;letter-spacing:.09em;line-height:1.2;margin-top:.5em;
+  }
+  .hero .lede{color:#C3BCB4;margin:22px 0 28px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .facts{
+    margin-top:34px;padding-top:22px;border-top:1px solid #322d28;
+    display:flex;flex-wrap:wrap;gap:8px 30px;
+    font-size:.9rem;color:#9b948c;
+  }
+  .facts b{font-family:var(--display);font-weight:400;font-size:1.5rem;color:#fff;margin-right:8px}
+  .facts span{display:flex;align-items:baseline}
+  .hero-r{min-height:280px}
+  @media(min-width:960px){
+    .hero{grid-template-columns:1.2fr .8fr}
+    .hero-l{padding:84px 48px 76px}
+    .hero-l .in{margin-left:auto;margin-right:0;padding-right:10px}
+    .hero-r{min-height:620px}
+  }
+
+  /* заглушки под фото */
+  .ph{
+    background:var(--stone);
+    background-image:linear-gradient(135deg,rgba(0,0,0,.028) 25%,transparent 25%,transparent 50%,rgba(0,0,0,.028) 50%,rgba(0,0,0,.028) 75%,transparent 75%);
+    background-size:22px 22px;
+    display:flex;align-items:flex-end;justify-content:flex-start;
+  }
+  .ph::after{
+    content:attr(data-label);
+    font-family:var(--display);font-size:.78rem;letter-spacing:.14em;
+    text-transform:uppercase;color:#7d766e;
+    background:var(--paper);padding:6px 12px;margin:14px;
+  }
+
+  /* ---------- кератиновая полоса ---------- */
+  .keratin{background:var(--wine);color:#fff;padding:46px 0}
+  .keratin h2{color:#fff}
+  .keratin .sub{color:#E2C2C9;max-width:50ch;margin:16px 0 0}
+  .tiers{display:grid;gap:0;margin-top:34px;border-top:1px solid #9A5260}
+  .tier{
+    display:flex;align-items:baseline;justify-content:space-between;gap:18px;
+    padding:20px 0;border-bottom:1px solid #9A5260;
+  }
+  .tier .len{font-size:1rem;color:#EBD3D8}
+  .tier .sum{font-family:var(--display);font-weight:400;font-size:clamp(2rem,8vw,3.4rem);line-height:1;white-space:nowrap}
+  .keratin .fine{color:#D9B4BC;font-size:.9rem;margin-top:22px;max-width:58ch}
+  @media(min-width:860px){
+    .keratin{padding:76px 0}
+    .tiers{grid-template-columns:repeat(3,1fr);gap:0 40px;border-top:none}
+    .tier{flex-direction:column;align-items:flex-start;gap:6px;border-top:1px solid #9A5260;border-bottom:none;padding:22px 0 0}
+  }
+
+  /* ---------- секции ---------- */
+  .sec{padding:56px 0}
+  @media(min-width:860px){ .sec{padding:84px 0} }
+  .sec-dark{background:var(--ink);color:#fff}
+  .sec-dark h2{color:#fff}
+  .sec-dark .lede{color:#B4ADA5}
+  .head{max-width:60ch;margin-bottom:36px}
+  .head .lede{margin:16px 0 0}
+
+  /* ---------- прайс ---------- */
+  .price{display:grid;gap:34px}
+  @media(min-width:860px){ .price{grid-template-columns:1fr 1fr;gap:34px 56px} }
+  .plist h3{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.03em;font-size:1.1rem;margin:0 0 4px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+  .li{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid var(--stone)}
+  .li .nm{flex:1}
+  .li .nm i{display:block;font-style:normal;font-size:.86rem;color:var(--ink-45);margin-top:2px}
+  .li .sum{font-family:var(--display);font-weight:400;font-size:1.3rem;white-space:nowrap}
+  .li .sum.empty{color:var(--ink-45);font-weight:300}
+  .fine{font-size:.89rem;color:var(--ink-45);margin-top:16px;max-width:58ch}
+
+  /* ---------- косметология ---------- */
+  .cos{display:grid;gap:30px}
+  @media(min-width:860px){ .cos{grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start} }
+  .cos .ph{aspect-ratio:3/4}
+  .clist{border-top:1px solid #322d28}
+  .cit{padding:22px 0;border-bottom:1px solid #322d28}
+  .cit h3{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.03em;font-size:1.15rem;margin:0}
+  .cit p{margin:8px 0 0;color:#B4ADA5;font-size:.97rem;max-width:54ch}
+
+  /* ---------- мастера ---------- */
+  .team{display:grid;gap:22px}
+  @media(min-width:700px){ .team{grid-template-columns:repeat(3,1fr)} }
+  .team .ph{aspect-ratio:4/5;margin-bottom:14px}
+  .team h3{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:1.1rem;margin:0}
+  .team p{margin:4px 0 0;color:var(--ink-45);font-size:.93rem}
+
+  /* ---------- отзывы ---------- */
+  .revs{display:grid;gap:26px}
+  @media(min-width:860px){ .revs{grid-template-columns:1fr 1fr;gap:44px} }
+  .rev p{font-size:1.15rem;margin:0}
+  .rev footer{margin-top:14px;font-size:.88rem;color:var(--ink-45)}
+
+  /* ---------- вакансия ---------- */
+  .job{display:grid;gap:26px;align-items:center}
+  @media(min-width:860px){ .job{grid-template-columns:1fr 1fr;gap:56px} }
+  .job ul{list-style:none;margin:0;padding:0;border-top:1px solid #322d28}
+  .job li{padding:15px 0;border-bottom:1px solid #322d28;color:#C3BCB4}
+
+  /* ---------- вопросы ---------- */
+  .qa{border-top:1px solid var(--stone)}
+  details{border-bottom:1px solid var(--stone)}
+  summary{
+    cursor:pointer;list-style:none;padding:20px 0;
+    display:flex;justify-content:space-between;gap:20px;align-items:baseline;
+    font-family:var(--display);font-weight:400;text-transform:uppercase;
+    letter-spacing:.02em;font-size:1.08rem;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--wine);font-size:1.4rem;line-height:1}
+  details[open] summary::after{content:"\2013"}
+  details .ans{padding:0 0 22px;color:var(--ink-70);max-width:62ch}
+
+  /* ---------- контакты ---------- */
+  .contact{display:grid;gap:30px}
+  @media(min-width:860px){ .contact{grid-template-columns:1fr 1fr;gap:56px} }
+  .info{margin:0;border-top:1px solid var(--stone)}
+  .info .row{display:flex;gap:18px;padding:17px 0;border-bottom:1px solid var(--stone)}
+  .info dt{
+    width:116px;flex:none;font-family:var(--display);font-weight:400;
+    text-transform:uppercase;letter-spacing:.05em;font-size:.84rem;color:var(--ink-45);
+    padding-top:3px;
+  }
+  .info dd{margin:0;font-size:1.05rem}
+  .info dd small{display:block;color:var(--ink-45);font-size:.88rem;margin-top:2px}
+  .contact .ph{aspect-ratio:4/3}
+
+  /* ---------- подвал ---------- */
+  .foot{background:var(--ink);color:#9b948c;padding:44px 0 108px;font-size:.9rem}
+  .foot a{color:#ddd7d0;text-decoration:none}
+  .foot-grid{display:grid;gap:26px}
+  @media(min-width:860px){ .foot-grid{grid-template-columns:1.5fr 1fr 1fr} .foot{padding-bottom:50px} }
+  .foot h4{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:.84rem;color:#fff;margin:0 0 12px}
+  .foot p{margin:0 0 7px}
+
+  /* ---------- мобильная панель ---------- */
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;background:var(--ink)}
+  .dock a{flex:1;text-align:center;padding:16px 8px;border:none}
+  .dock .btn-o{color:#fff;border-right:1px solid #322d28}
+  .dock .btn-o:hover{background:#2a2420;color:#fff}
+  @media(min-width:860px){ .dock{display:none} }
+
+  .flag{background:var(--stone);color:var(--ink-70);font-size:.82rem;text-align:center;padding:9px 16px}
+
+/* ====== ТЁМНЫЙ ВАРИАНТ ====== */
+:root{
+  --stone:#171514; --stone-dk:#211E1C;
+  --ink-45:#8F887F; --ink-70:#A9A299;
+  --wine:#6B2733;
+  --rose:#C98897;
+  --hair:#2B2825;
+}
+body{background:#0F0D0C;color:#E9E5E0}
+.flag{background:#171514;color:#8F887F}
+.top{background:#0F0D0C;border-bottom:1px solid var(--hair)}
+.mark em{color:var(--rose)}
+.hero-l{background:#0F0D0C}
+.hero h1 .thin{color:#8F887F}
+.facts{border-top-color:var(--hair);color:#8F887F}
+
+.ph{
+  background:#171514;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.035) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.035) 50%,rgba(255,255,255,.035) 75%,transparent 75%);
+}
+.ph::after{color:#7E776F;background:#0F0D0C}
+
+.btn{background:#E9E5E0;border-color:#E9E5E0;color:#15120F}
+.btn:hover{background:var(--rose);border-color:var(--rose);color:#15120F}
+.btn-o{background:transparent;color:#E9E5E0;border-color:#4A4540}
+.btn-o:hover{background:#E9E5E0;color:#15120F;border-color:#E9E5E0}
+.btn-l{background:#E9E5E0;border-color:#E9E5E0;color:#15120F}
+.btn-l:hover{background:var(--rose);border-color:var(--rose);color:#15120F}
+.hero-cta .btn:not(.btn-l){background:transparent;color:#E9E5E0;border-color:#4A4540}
+.hero-cta .btn:not(.btn-l):hover{background:#E9E5E0;color:#15120F;border-color:#E9E5E0}
+
+.keratin{background:var(--wine)}
+.keratin .sub{color:#DCBAC2}
+.keratin .fine{color:#C49DA6}
+.tiers,.tier{border-color:#8C4B57}
+
+.sec{background:#0F0D0C}
+.sec-dark{background:#171514}
+.plist h3{border-bottom-color:#E9E5E0}
+.li{border-bottom-color:var(--hair)}
+.cit,.clist{border-color:var(--hair)}
+.job ul,.job li{border-color:var(--hair)}
+.qa,details{border-color:var(--hair)}
+summary::after{color:var(--rose)}
+.info,.info .row{border-color:var(--hair)}
+.foot{background:#171514}
+.dock{background:#171514}
+.dock .btn-o{border-right:1px solid var(--hair)}
+</style>
+</head>
+<body>
+
+<p class="flag">Учебный проект. Салон, контакты и отзывы вымышленные.</p>
+
+<header class="top">
+  <div class="wrap top-in">
+    <span class="mark">Ав<em>рора</em></span>
+    <nav>
+      <a href="#ceny">Цены</a>
+      <a href="#kosmetologiya">Косметология</a>
+      <a href="#mastera">Мастера</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <a class="num" href="tel:+70000000000">+7 000 000-00-00</a>
+  </div>
+</header>
+
+<!-- ============ ПЕРВЫЙ ЭКРАН ============ -->
+<section class="hero">
+  <div class="hero-l">
+    <div class="in">
+      <h1 class="d d-xl">Салон<br>на Вишнёвой<span class="thin">четыре минуты от дома</span></h1>
+      <p class="lede">
+        Волосы, ногти и косметология в одном месте. Не нужно ехать
+        в центр и подстраивать под салон весь день — мы в соседнем доме,
+        300 метров от метро.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-l" href="tel:+70000000000">Записаться</a>
+        <a class="btn" style="border-color:#4a443e" href="#ceny">Смотреть цены</a>
+      </div>
+      <p class="facts">
+        <span><b>4,9</b>средняя оценка</span>
+        <span><b>202</b>оценки гостей</span>
+        <span><b>164</b>отзыва</span>
+      </p>
+    </div>
+  </div>
+  <div class="hero-r ph" data-label="Фото зала"></div>
+</section>
+
+<!-- ============ КЕРАТИН ============ -->
+<section class="keratin">
+  <div class="wrap">
+    <h2 class="d d-l">Кератиновое выпрямление</h2>
+    <p class="sub">
+      Главная процедура салона. Цена зависит только от длины волос:
+      чем длиннее, тем больше состава уходит. Никаких «от» и доплат на месте.
+    </p>
+    <div class="tiers">
+      <div class="tier"><span class="len">Волосы до плеч</span><span class="sum">6 500 ₽</span></div>
+      <div class="tier"><span class="len">Волосы ниже плеч</span><span class="sum">7 500 ₽</span></div>
+      <div class="tier"><span class="len">Волосы ниже талии</span><span class="sum">13 000 ₽</span></div>
+    </div>
+    <p class="fine">
+      Эффект держится 3–5 месяцев. После процедуры подскажем, каким шампунем
+      мыть голову, чтобы состав не смылся за месяц.
+    </p>
+  </div>
+</section>
+
+<!-- ============ ЦЕНЫ ============ -->
+<section class="sec" id="ceny">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="d d-l">Услуги и цены</h2>
+      <p class="lede">
+        Весь прайс целиком, а не три позиции из карточки. Если услуга сложная,
+        стоимость назовём по телефону до записи — чтобы на месте не было сюрпризов.
+      </p>
+    </div>
+
+    <div class="price">
+      <div>
+        <div class="plist">
+          <h3>Стрижки и укладка</h3>
+          <div class="li"><span class="nm">Женская стрижка</span><span class="sum">1 200 – 2 000 ₽</span></div>
+          <div class="li"><span class="nm">Мужская стрижка</span><span class="sum">500 – 800 ₽</span></div>
+          <div class="li"><span class="nm">Укладка</span><span class="sum empty">— ₽</span></div>
+        </div>
+        <div class="plist" style="margin-top:34px">
+          <h3>Окрашивание</h3>
+          <div class="li"><span class="nm">Окрашивание в один тон<i>цена по длине волос</i></span><span class="sum empty">— ₽</span></div>
+          <div class="li"><span class="nm">Сложное окрашивание<i>мелирование, шатуш, балаяж</i></span><span class="sum empty">— ₽</span></div>
+          <div class="li"><span class="nm">Тонирование</span><span class="sum empty">— ₽</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="plist">
+          <h3>Ногтевой сервис</h3>
+          <div class="li"><span class="nm">Маникюр</span><span class="sum empty">— ₽</span></div>
+          <div class="li"><span class="nm">Маникюр с покрытием гель-лак</span><span class="sum empty">— ₽</span></div>
+          <div class="li"><span class="nm">Педикюр</span><span class="sum empty">— ₽</span></div>
+        </div>
+        <div class="plist" style="margin-top:34px">
+          <h3>Брови и ресницы</h3>
+          <div class="li"><span class="nm">Коррекция бровей</span><span class="sum empty">— ₽</span></div>
+          <div class="li"><span class="nm">Окрашивание бровей и ресниц</span><span class="sum empty">— ₽</span></div>
+          <div class="li"><span class="nm">Наращивание ресниц</span><span class="sum empty">— ₽</span></div>
+        </div>
+        <p class="fine">
+          Прочерки — места под прайс заказчика: в демонстрации они оставлены пустыми нарочно.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КОСМЕТОЛОГИЯ ============ -->
+<section class="sec sec-dark" id="kosmetologiya">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="d d-l">Кабинет косметологии</h2>
+      <p class="lede">
+        Процедуры, на которые приходят с вопросами. Перед первой записью —
+        консультация: смотрим кожу, обсуждаем результат и честно считаем,
+        сколько процедур нужно на самом деле.
+      </p>
+    </div>
+    <div class="cos">
+      <div class="ph" data-label="Фото кабинета"></div>
+      <div class="clist">
+        <div class="cit">
+          <h3>Инъекционные процедуры</h3>
+          <p>Ботулинотерапия, биоревитализация, мезотерапия. Препарат показываем до вскрытия упаковки.</p>
+        </div>
+        <div class="cit">
+          <h3>Лифтинг и anti-age</h3>
+          <p>Безоперационный лифтинг кожи, аппаратные методики, программы, подобранные по возрасту и задаче.</p>
+        </div>
+        <div class="cit">
+          <h3>Уход за лицом и телом</h3>
+          <p>Чистки, пилинги, уходовые программы, эпиляция. Домашний уход подбираем после процедуры, а не продаём впрок.</p>
+        </div>
+        <p class="fine" style="color:#8b847c">
+          Есть противопоказания, нужна консультация специалиста. Обсудим до того,
+          как вы заплатите.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ МАСТЕРА ============ -->
+<section class="sec" id="mastera">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="d d-l">Мастера</h2>
+      <p class="lede">Можно записаться к конкретному мастеру — назовите имя при звонке.</p>
+    </div>
+    <div class="team">
+      <div>
+        <div class="ph" data-label="Фото мастера"></div>
+        <h3>Имя мастера</h3>
+        <p>Парикмахер-колорист, 8 лет в профессии</p>
+      </div>
+      <div>
+        <div class="ph" data-label="Фото мастера"></div>
+        <h3>Имя мастера</h3>
+        <p>Мастер ногтевого сервиса</p>
+      </div>
+      <div>
+        <div class="ph" data-label="Фото мастера"></div>
+        <h3>Имя мастера</h3>
+        <p>Врач-косметолог</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ОТЗЫВЫ ============ -->
+<section class="sec" style="background:var(--stone)">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="d d-l">Что пишут гости</h2>
+      <p class="lede">Здесь встанут настоящие отзывы гостей с именами и датами.</p>
+    </div>
+    <div class="revs">
+      <blockquote class="rev">
+        <p>«Место для настоящего отзыва. Лучше всего работают те, где человек сравнивает с салоном, куда ходил раньше.»</p>
+        <footer>Имя гостя, дата отзыва</footer>
+      </blockquote>
+      <blockquote class="rev">
+        <p>«Место для второго отзыва. Второй берём про результат процедуры, а не про вежливость администратора.»</p>
+        <footer>Имя гостя, дата отзыва</footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ВАКАНСИЯ ============ -->
+<section class="sec sec-dark">
+  <div class="wrap job">
+    <div>
+      <h2 class="d d-l">Ищем мастера<br>в команду</h2>
+      <p class="lede" style="margin-top:18px">
+        Парикмахер, мастер ногтевого сервиса или косметолог — напишите нам.
+        Запись собирать с нуля не придётся.
+      </p>
+      <a class="btn btn-l" style="margin-top:26px" href="tel:+70000000000">Позвонить и обсудить</a>
+    </div>
+    <ul>
+      <li>Сложившаяся база гостей и полная запись</li>
+      <li>Оборудованное место и расходники салона</li>
+      <li>График обсуждаем индивидуально</li>
+      <li>Метро рядом — удобно добираться</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ВОПРОСЫ ============ -->
+<section class="sec">
+  <div class="wrap" style="max-width:820px">
+    <div class="head"><h2 class="d d-l">Частые вопросы</h2></div>
+    <div class="qa">
+      <details open>
+        <summary>Сколько держится кератин<span></span></summary>
+        <div class="ans">В среднем 3–5 месяцев. Зависит от исходного состояния волос и от того, чем вы моете голову дома — об этом расскажем после процедуры.</div>
+      </details>
+      <details>
+        <summary>Можно к конкретному мастеру<span></span></summary>
+        <div class="ans">Да. Назовите имя при звонке, подберём свободное время именно у него.</div>
+      </details>
+      <details>
+        <summary>Нужна ли консультация перед косметологией<span></span></summary>
+        <div class="ans">Перед инъекционными и аппаратными процедурами — обязательно. Это не формальность: у части процедур есть противопоказания, и узнать о них лучше до оплаты.</div>
+      </details>
+      <details>
+        <summary>Как оплатить<span></span></summary>
+        <div class="ans">Наличными и картой.</div>
+      </details>
+      <details>
+        <summary>Есть ли парковка<span></span></summary>
+        <div class="ans">Да, у дома есть места для парковки. До станции «Новое Москва» — около 265 метров пешком.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ КОНТАКТЫ ============ -->
+<section class="sec" id="kontakty" style="background:var(--stone)">
+  <div class="wrap">
+    <div class="head"><h2 class="d d-l">Как нас найти</h2></div>
+    <div class="contact">
+      <div>
+        <dl class="info">
+          <div class="row"><dt>Телефон</dt><dd><a href="tel:+70000000000" style="text-decoration:none">+7 (000) 000-00-00</a><small>Звоните или пишите в мессенджер на этот номер</small></dd></div>
+          <div class="row"><dt>Адрес</dt><dd>Вишнёвая улица, 20<small>Москва</small></dd></div>
+          <div class="row"><dt>Метро</dt><dd>«Садовая», 300 метров<small>У дома есть парковка</small></dd></div>
+          <div class="row"><dt>Часы</dt><dd>Ежедневно до 21:00</dd></div>
+        </dl>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+          <a class="btn" href="tel:+70000000000">Позвонить</a>
+          <a class="btn btn-o" href="#">Написать в WhatsApp</a>
+        </div>
+      </div>
+      <div class="ph" data-label="Карта проезда"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="mark" style="color:#fff;margin-bottom:12px">Ав<em>рора</em></p>
+      <p>Салон красоты, ногтевая студия и парикмахерская в Москве.</p>
+    </div>
+    <div>
+      <h4>Разделы</h4>
+      <p><a href="#ceny">Услуги и цены</a></p>
+      <p><a href="#kosmetologiya">Косметология</a></p>
+      <p><a href="#mastera">Мастера</a></p>
+    </div>
+    <div>
+      <h4>Контакты</h4>
+      <p><a href="tel:+70000000000">+7 (000) 000-00-00</a></p>
+      <p>Вишнёвая улица, 20</p>
+      <p>Ежедневно до 21:00</p>
+    </div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-o" href="#ceny">Цены</a>
+  <a class="btn" href="tel:+70000000000" style="background:var(--wine);border-color:var(--wine)">Записаться</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<!--
+  Личный сайт-портфолио.
+  Контакт: @V01dik
+  Ссылки на работы ведут в соседние папки проекта.
+-->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V01dik — сайты для малого бизнеса</title>
+<meta name="description" content="Делаю сайты для небольших студий, салонов и мастеров: лендинги, доделка начатых сайтов, вёрстка готовых макетов. Оплата после сдачи.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#09090B;
+    --panel:#131317;
+    --line:#26262E;
+    --text:#F3F3F5;
+    --muted:#8C8C97;
+    --blue:#2F4BFF;
+    --blue-dk:#1E36D8;
+    --wrap:1180px;
+    --disp:"Unbounded","Arial Black","Helvetica Neue",Arial,sans-serif;
+    --body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--body);font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px;width:100%}
+
+  .d{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-height:.96;letter-spacing:-.025em;margin:0}
+  .d-xl{font-size:clamp(2.1rem,8.6vw,5.4rem)}
+  .d-l{font-size:clamp(1.6rem,4.6vw,2.9rem)}
+  .d-s{font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:-.01em;font-size:1.05rem;margin:0}
+  .muted{color:var(--muted)}
+  .lede{font-size:1.06rem;color:var(--muted);max-width:50ch}
+
+  /* шапка */
+  .top{position:sticky;top:0;z-index:30;background:rgba(9,9,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  .mark{font-family:var(--disp);font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-transform:uppercase}
+  .mark i{font-style:normal;color:var(--blue)}
+  .top a.tg{font-weight:600;font-size:.94rem;text-decoration:none;white-space:nowrap}
+  .top a.tg:hover{color:var(--blue)}
+
+  /* герой */
+  .hero{padding:58px 0 10px}
+  @media(min-width:900px){.hero{padding:96px 0 20px}}
+  .hero .lede{margin:26px 0 0;font-size:1.12rem}
+
+  /* синяя полоса-кнопка, как у референса */
+  .cta{
+    display:block;background:var(--blue);color:#fff;
+    text-align:center;text-decoration:none;
+    font-family:var(--disp);font-weight:600;text-transform:uppercase;
+    font-size:clamp(.95rem,2.6vw,1.15rem);letter-spacing:-.01em;
+    padding:22px 20px;margin:40px 0 0;transition:.15s;
+  }
+  .cta:hover{background:var(--blue-dk)}
+
+  section{padding:58px 0}
+  @media(min-width:900px){section{padding:86px 0}}
+  .head{max-width:58ch;margin-bottom:34px}
+  .head .lede{margin:14px 0 0}
+
+  /* работы */
+  .works{display:grid;gap:14px}
+  @media(min-width:760px){.works{grid-template-columns:1fr 1fr}}
+  .work{
+    display:block;text-decoration:none;
+    background:var(--panel);border:1px solid var(--line);
+    padding:26px 24px 22px;transition:.15s;
+  }
+  .work:hover{border-color:var(--blue);background:#17171D}
+  .work .kind{font-size:.82rem;color:var(--muted);margin:0 0 14px}
+  .work h3{font-family:var(--disp);font-weight:600;text-transform:uppercase;font-size:1.35rem;letter-spacing:-.02em;margin:0}
+  .work p{margin:10px 0 18px;color:var(--muted);font-size:.95rem}
+  .work .go{font-weight:600;font-size:.92rem;color:var(--blue)}
+
+  /* услуги и цены */
+  .price{border-top:1px solid var(--line)}
+  .prow{
+    display:flex;align-items:baseline;gap:16px;
+    padding:20px 0;border-bottom:1px solid var(--line);
+  }
+  .prow .nm{flex:1}
+  .prow .nm p{margin:6px 0 0;color:var(--muted);font-size:.92rem;max-width:46ch}
+  .prow .sum{font-family:var(--disp);font-weight:600;font-size:1.1rem;white-space:nowrap;letter-spacing:-.02em}
+  .note{color:var(--muted);font-size:.92rem;margin-top:20px;max-width:56ch}
+
+  /* как работаю */
+  .how{display:grid;gap:14px}
+  @media(min-width:860px){.how{grid-template-columns:repeat(3,1fr)}}
+  .how div{background:var(--panel);border:1px solid var(--line);padding:24px 22px}
+  .how p{margin:10px 0 0;color:var(--muted);font-size:.95rem}
+
+  /* о себе */
+  .about{background:var(--panel);border:1px solid var(--line);padding:30px 24px}
+  @media(min-width:860px){.about{padding:48px 44px}}
+  .about p{max-width:62ch;margin:16px 0 0;color:#D7D7DC}
+  .about p:first-of-type{margin-top:22px}
+
+  /* контакты */
+  .contact h2{margin-bottom:18px}
+  .contact .big{
+    font-family:var(--disp);font-weight:800;text-transform:lowercase;
+    font-size:clamp(1.6rem,6vw,3rem);letter-spacing:-.03em;
+    text-decoration:none;display:inline-block;margin-top:6px;
+  }
+  .contact .big:hover{color:var(--blue)}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:.88rem}
+  .foot-in{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <span class="mark">V01dik<i>.</i></span>
+    <a class="tg" href="https://t.me/V01dik">Telegram</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 class="d d-xl">Сайты<br>для малого<br>бизнеса</h1>
+    <p class="lede">
+      Делаю страницы для салонов, студий и мастеров: услуги, цены,
+      запись. Собираю с нуля, доделываю начатое, верстаю готовые
+      макеты из Figma. Работаю удалённо.
+    </p>
+    <a class="cta" href="#kontakt">Написать в Telegram</a>
+  </div>
+</section>
+
+<!-- ====== РАБОТЫ ====== -->
+<section id="raboty">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="d d-l">Работы</h2>
+      <p class="lede">Учебные проекты: салоны вымышленные, вёрстка настоящая. Каждая страница открывается целиком.</p>
+    </div>
+
+    <div class="works">
+      <a class="work" href="raboty/avrora.html">
+        <p class="kind">Салон красоты · светлая версия</p>
+        <h3>Аврора</h3>
+        <p>Прайс целиком, кератин отдельным блоком, страница вакансии, запись в один тап.</p>
+        <span class="go">Смотреть</span>
+      </a>
+
+      <a class="work" href="raboty/avrora-dark.html">
+        <p class="kind">Салон красоты · тёмная версия</p>
+        <h3>Аврора Dark</h3>
+        <p>Та же страница в тёмной схеме — чтобы заказчик выбрал, а не согласился на единственное.</p>
+        <span class="go">Смотреть</span>
+      </a>
+
+      <a class="work" href="raboty/pion.html">
+        <p class="kind">Салон красоты</p>
+        <h3>Пион</h3>
+        <p>Спокойная витрина с крупной фотографией, прайсом по направлениям и отзывами гостей.</p>
+        <span class="go">Смотреть</span>
+      </a>
+
+      <a class="work" href="raboty/forma.html">
+        <p class="kind">Барбершоп</p>
+        <h3>Форма</h3>
+        <p>Плотная типографика, тёмно-зелёный разворот, цены и отзывы с указанием услуги.</p>
+        <span class="go">Смотреть</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== ЦЕНЫ ====== -->
+<section id="ceny">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="d d-l">Что делаю<br>и сколько стоит</h2>
+      <p class="lede">Цены ориентировочные. Точную назову, когда пойму объём — и до начала работы, а не после.</p>
+    </div>
+
+    <div class="price">
+      <div class="prow">
+        <span class="nm">Лендинг под ключ<p>Одна страница: услуги, цены, отзывы, запись. Тексты соберу сам, покажу на проверку.</p></span>
+        <span class="sum">от 8 000 ₽</span>
+      </div>
+      <div class="prow">
+        <span class="nm">Сайт-визитка<p>3–5 страниц: главная, услуги, мастера, контакты.</p></span>
+        <span class="sum">от 12 000 ₽</span>
+      </div>
+      <div class="prow">
+        <span class="nm">Вёрстка готового макета<p>Есть дизайн в Figma — соберу страницу и сделаю мобильную версию.</p></span>
+        <span class="sum">от 5 000 ₽</span>
+      </div>
+      <div class="prow">
+        <span class="nm">Доделать начатый сайт<p>Проект застрял на середине — доведу до рабочего состояния и запущу.</p></span>
+        <span class="sum">от 6 000 ₽</span>
+      </div>
+      <div class="prow">
+        <span class="nm">Правки на готовом сайте<p>Поменять цены, тексты, фотографии, починить мобильную версию.</p></span>
+        <span class="sum">от 1 000 ₽</span>
+      </div>
+    </div>
+    <p class="note">Домен и хостинг оплачиваются отдельно и оформляются на вас: сайт должен остаться вашим, а не моим.</p>
+  </div>
+</section>
+
+<!-- ====== КАК РАБОТАЮ ====== -->
+<section>
+  <div class="wrap">
+    <div class="head"><h2 class="d d-l">Как работаю</h2></div>
+    <div class="how">
+      <div>
+        <h3 class="d-s">Сначала макет</h3>
+        <p>Собираю страницу под вас и показываю. Не понравилось — расходимся, вы ничего не должны.</p>
+      </div>
+      <div>
+        <h3 class="d-s">Деньги после сдачи</h3>
+        <p>Предоплату не беру. Платите, когда сайт готов и вас всё устраивает.</p>
+      </div>
+      <div>
+        <h3 class="d-s">Месяц правок</h3>
+        <p>Тексты, цены и фотографии в первый месяц меняю бесплатно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== О СЕБЕ ====== -->
+<section>
+  <div class="wrap">
+    <div class="about">
+      <h2 class="d d-l">Честно о себе</h2>
+      <p>
+        Я начинаю. Работы, которые выше, — учебные: я придумал салоны и собрал им
+        страницы, чтобы было что показывать. Поэтому и цены такие: мне сейчас нужнее реальный
+        проект и отзыв, чем максимальная ставка.
+      </p>
+      <p>
+        Что это значит для вас: вы рискуете меньше, чем со студией.
+        Я показываю результат до денег, не беру предоплату и не исчезаю
+        после оплаты — репутация мне сейчас дороже любого заказа.
+      </p>
+      <p>
+        Чего не делаю и не обещаю: продвижение в поиске, настройку
+        рекламы, гарантии по числу клиентов. Кто обещает конкретные
+        цифры заявок — тот врёт.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== КОНТАКТ ====== -->
+<section id="kontakt" class="contact">
+  <div class="wrap">
+    <h2 class="d d-l">Напишите</h2>
+    <p class="lede">Расскажите, что нужно. Отвечу и скажу цену и срок — бесплатно и без «оставьте заявку, мы перезвоним».</p>
+    <a class="big" href="https://t.me/V01dik">@V01dik</a>
+    <a class="cta" href="https://t.me/V01dik">Открыть Telegram</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="mark">V01dik<i>.</i></span>
+    <span>Сайты для малого бизнеса · удалённо</span>
+  </div>
+</footer>
+
+</body>
+</html>
