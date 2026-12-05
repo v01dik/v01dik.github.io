@@ -7,6 +7,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>V01dik — сайты для малого бизнеса</title>
 <meta name="description" content="Делаю сайты для небольших студий, салонов и мастеров: лендинги, доделка начатых сайтов, вёрстка готовых макетов. Оплата после сдачи.">
@@ -121,6 +122,46 @@
 
   footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:.88rem}
   .foot-in{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+
+/* CSS adaptations of Magic UI Marquee and Animata Shining Hover Button. */
+:root{--muted:#acacb8}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 87% 45%,#202557 0,transparent 54%);pointer-events:none}
+.hero h1 span{display:block}
+.cta{position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;inset:-50% auto -50% -35%;width:20%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:skewX(-18deg);pointer-events:none}
+.work{position:relative;overflow:hidden;--accent:#ae9efc;border-radius:4px}
+.work:nth-child(2){--accent:#9daaff}.work:nth-child(3){--accent:#f1adbb}.work:nth-child(4){--accent:#8ccaab}
+.work::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at right top,color-mix(in srgb,var(--accent) 18%,transparent),transparent 65%);opacity:.35;pointer-events:none}
+.work:is(:hover,:focus-visible)::before{opacity:1}
+.work .go{display:inline-block;color:#aab8ff}
+.work .go::after{content:" ↗";display:inline-block}
+.ticker{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-block:1px solid var(--line);color:#abbbff}
+.ticker-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ticker-track{display:flex;width:max-content}
+.ticker-track span{white-space:nowrap;display:block;padding:12px 1.8em 12px 0;font:600 clamp(.8rem,2vw,1.05rem) var(--disp);letter-spacing:.04em}
+.ticker label{cursor:pointer;padding:9px;color:var(--text);font-size:.85rem}
+.motion-control:checked~.ticker-window .ticker-track{animation-play-state:paused}
+.motion-control{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+.motion-control:focus-visible~label{outline:2px solid #aeb8ff}
+.motion-control:checked~label .pause,.motion-control:not(:checked)~label .play{display:none}
+.feedback{position:relative;border:1px solid #414874;background:linear-gradient(120deg,#171b32,var(--panel) 70%);padding:clamp(24px,5vw,56px);overflow:hidden}
+.feedback::after{content:"“";position:absolute;right:5%;top:-.28em;font:clamp(90px,18vw,220px) Georgia,serif;color:#889aff22;pointer-events:none}
+.feedback a{color:#bdc7ff;text-underline-offset:5px}
+@keyframes enter{from{opacity:0;transform:translateY(.32em)}to{opacity:1;transform:none}}
+@keyframes sweep{to{left:120%}}
+@keyframes belt{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero h1 span{animation:enter .55s both}.hero h1 span:nth-child(2){animation-delay:.09s}.hero h1 span:nth-child(3){animation-delay:.18s}
+ .ticker-track{animation:belt 30s linear infinite}.ticker:hover .ticker-track{animation-play-state:paused}
+ .cta:is(:hover,:focus-visible)::after{animation:sweep .72s ease-out}
+ .work,.work::before,.go::after{transition:transform .23s,opacity .23s,border-color .23s}
+ .work:is(:hover,:focus-visible){transform:translateY(-3px);border-color:var(--accent)}
+ .work:is(:hover,:focus-visible) .go::after{transform:translate(4px,-3px)}
+ @supports(animation-timeline:view()){.head h2,.feedback h2{animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}
+}
+@media(prefers-reduced-motion:reduce){.ticker{display:none}}
+@media(max-width:480px){.prow{flex-wrap:wrap}.prow .nm{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -134,13 +175,13 @@
 
 <section class="hero">
   <div class="wrap">
-    <h1 class="d d-xl">Сайты<br>для малого<br>бизнеса</h1>
+    <h1 class="d d-xl"><span>Сайты</span> <span>для малого</span> <span>бизнеса</span></h1>
     <p class="lede">
       Делаю страницы для салонов, студий и мастеров: услуги, цены,
       запись. Собираю с нуля, доделываю начатое, верстаю готовые
       макеты из Figma. Работаю удалённо.
     </p>
-    <a class="cta" href="#kontakt">Написать в Telegram</a>
+    <a class="cta" href="https://t.me/V01dik">Написать в Telegram</a>
   </div>
 </section>
 
@@ -152,7 +193,8 @@
       <p class="lede">Учебные проекты: салоны вымышленные, вёрстка настоящая. Каждая страница открывается целиком.</p>
     </div>
 
-    <div class="works">
+    <div class="ticker"><input id="pause-ribbon" class="motion-control" type="checkbox" aria-label="Приостановить ленту работ"><div class="ticker-window" aria-hidden="true"><div class="ticker-track"><span>АВРОРА　 /　 АВРОРА DARK　 /　 ПИОН　 /　 ФОРМА　 /　 АВРОРА　 /　 АВРОРА DARK　 /　 ПИОН　 /　 ФОРМА　 /　 </span><span>АВРОРА　 /　 АВРОРА DARK　 /　 ПИОН　 /　 ФОРМА　 /　 АВРОРА　 /　 АВРОРА DARK　 /　 ПИОН　 /　 ФОРМА　 /　 </span></div></div><label for="pause-ribbon"><span class="pause">Ⅱ Пауза</span><span class="play">▷ Продолжить</span></label></div>
+    <div class="works" style="margin-top:18px">
       <a class="work" href="raboty/avrora.html">
         <p class="kind">Салон красоты · светлая версия</p>
         <h3>Аврора</h3>
@@ -264,6 +306,8 @@
 </section>
 
 <!-- ====== КОНТАКТ ====== -->
+<section aria-labelledby="review"><div class="wrap"><div class="feedback">
+  <h2 class="d d-l" id="review">Ваш отзыв</h2></div></div></section>
 <section id="kontakt" class="contact">
   <div class="wrap">
     <h2 class="d d-l">Напишите</h2>
