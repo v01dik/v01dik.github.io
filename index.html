@@ -162,6 +162,26 @@
 }
 @media(prefers-reduced-motion:reduce){.ticker{display:none}}
 @media(max-width:480px){.prow{flex-wrap:wrap}.prow .nm{flex-basis:100%}}
+
+  /* Adapted motion patterns from Animata marquee, sibling focus nav, product features and timeline. */
+  .top-in{height:auto;min-height:60px}.site-nav{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:100px;background:#14141a}
+  .site-nav a{padding:7px 12px;border-radius:100px;text-decoration:none;font-size:.81rem;color:#c5c6cf;transition:opacity .2s,background .2s,transform .2s}
+  .site-nav:has(a:hover) a:not(:hover){opacity:.42}
+  .site-nav a:is(:hover,:focus-visible){background:var(--blue);color:#fff;transform:translateY(-2px)}
+  .work-shot{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);margin:0 0 20px;background:#21212a}
+  .work{padding:14px 14px 24px}.work .kind,.work h3,.work p:not(.kind),.work .go{margin-left:10px;margin-right:10px}
+  .work-shot{transition:transform .35s ease,filter .35s ease}.work:hover .work-shot{transform:scale(1.015);filter:saturate(1.12)}
+  .timeline{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;list-style:none;padding:0;margin:0}
+  .timeline::before{content:"";position:absolute;top:21px;left:20px;right:20px;height:2px;background:linear-gradient(90deg,var(--blue),#7f92ff)}
+  .timeline li{position:relative;min-width:0}.timeline .step{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--blue);font:600 .85rem var(--disp);margin:0 0 23px}
+  .timeline h3{margin:0}.timeline p{color:var(--muted);font-size:.94rem}
+  .review-marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 5%,black 95%,transparent)}
+  .review-track{display:flex;gap:14px;width:max-content}.review-card{width:min(310px,80vw);min-height:190px;background:var(--panel);border:1px solid var(--line);padding:24px}
+  .review-card h3{font:600 1.2rem var(--disp);text-transform:uppercase}.review-card p{color:var(--muted)}
+  @media(prefers-reduced-motion:no-preference){.review-track{animation:review-slide 23s linear infinite}.review-marquee:hover .review-track{animation-play-state:paused}.timeline li{animation:enter .5s both}.timeline li:nth-child(2){animation-delay:.1s}.timeline li:nth-child(3){animation-delay:.2s}.timeline li:nth-child(4){animation-delay:.3s}}
+  @keyframes review-slide{to{transform:translateX(calc(-50% - 7px))}}
+  @media(max-width:850px){.top-in{flex-wrap:wrap;padding-block:10px}.site-nav{order:3;width:100%;justify-content:space-around;overflow-x:auto}.site-nav a{white-space:nowrap}.timeline{grid-template-columns:1fr;gap:20px}.timeline::before{top:20px;bottom:15px;left:21px;width:2px;height:auto;right:auto}.timeline li{display:flex;gap:18px}.timeline .step{flex:none}.timeline p{margin:8px 0 0}}
+  @media(prefers-reduced-motion:reduce){.review-track{width:auto;flex-wrap:wrap}.review-card{width:min(100%,310px)}}
 </style>
 </head>
 <body>
@@ -169,7 +189,7 @@
 <header class="top">
   <div class="wrap top-in">
     <span class="mark">V01dik<i>.</i></span>
-    <a class="tg" href="https://t.me/V01dik">Telegram</a>
+    <nav class="site-nav" aria-label="Навигация по сайту"><a href="#raboty">Работы</a><a href="#ceny">Цены</a><a href="#process">Процесс</a><a href="#review">Отзывы</a></nav><a class="tg" href="https://t.me/V01dik">Telegram</a>
   </div>
 </header>
 
@@ -195,28 +215,28 @@
 
     <div class="ticker"><input id="pause-ribbon" class="motion-control" type="checkbox" aria-label="Приостановить ленту работ"><div class="ticker-window" aria-hidden="true"><div class="ticker-track"><span>АВРОРА　 /　 АВРОРА DARK　 /　 ПИОН　 /　 ФОРМА　 /　 АВРОРА　 /　 АВРОРА DARK　 /　 ПИОН　 /　 ФОРМА　 /　 </span><span>АВРОРА　 /　 АВРОРА DARK　 /　 ПИОН　 /　 ФОРМА　 /　 АВРОРА　 /　 АВРОРА DARK　 /　 ПИОН　 /　 ФОРМА　 /　 </span></div></div><label for="pause-ribbon"><span class="pause">Ⅱ Пауза</span><span class="play">▷ Продолжить</span></label></div>
     <div class="works" style="margin-top:18px">
-      <a class="work" href="raboty/avrora.html">
+      <a class="work" href="raboty/avrora.html"><img class="work-shot" src="images/avrora.webp" alt="Первый экран avrora" loading="lazy" width="1280" height="720">
         <p class="kind">Салон красоты · светлая версия</p>
         <h3>Аврора</h3>
         <p>Прайс целиком, кератин отдельным блоком, страница вакансии, запись в один тап.</p>
         <span class="go">Смотреть</span>
       </a>
 
-      <a class="work" href="raboty/avrora-dark.html">
+      <a class="work" href="raboty/avrora-dark.html"><img class="work-shot" src="images/avrora-dark.webp" alt="Первый экран avrora-dark" loading="lazy" width="1280" height="720">
         <p class="kind">Салон красоты · тёмная версия</p>
         <h3>Аврора Dark</h3>
         <p>Та же страница в тёмной схеме — чтобы заказчик выбрал, а не согласился на единственное.</p>
         <span class="go">Смотреть</span>
       </a>
 
-      <a class="work" href="raboty/pion.html">
+      <a class="work" href="raboty/pion.html"><img class="work-shot" src="images/pion.webp" alt="Первый экран pion" loading="lazy" width="1280" height="720">
         <p class="kind">Салон красоты</p>
         <h3>Пион</h3>
         <p>Спокойная витрина с крупной фотографией, прайсом по направлениям и отзывами гостей.</p>
         <span class="go">Смотреть</span>
       </a>
 
-      <a class="work" href="raboty/forma.html">
+      <a class="work" href="raboty/forma.html"><img class="work-shot" src="images/forma.webp" alt="Первый экран forma" loading="lazy" width="1280" height="720">
         <p class="kind">Барбершоп</p>
         <h3>Форма</h3>
         <p>Плотная типографика, тёмно-зелёный разворот, цены и отзывы с указанием услуги.</p>
@@ -261,23 +281,15 @@
 </section>
 
 <!-- ====== КАК РАБОТАЮ ====== -->
-<section>
+<section id="process">
   <div class="wrap">
     <div class="head"><h2 class="d d-l">Как работаю</h2></div>
-    <div class="how">
-      <div>
-        <h3 class="d-s">Сначала макет</h3>
-        <p>Собираю страницу под вас и показываю. Не понравилось — расходимся, вы ничего не должны.</p>
-      </div>
-      <div>
-        <h3 class="d-s">Деньги после сдачи</h3>
-        <p>Предоплату не беру. Платите, когда сайт готов и вас всё устраивает.</p>
-      </div>
-      <div>
-        <h3 class="d-s">Месяц правок</h3>
-        <p>Тексты, цены и фотографии в первый месяц меняю бесплатно.</p>
-      </div>
-    </div>
+    <ol class="timeline">
+      <li><span class="step">01</span><div><h3 class="d-s">Задача</h3><p>Расскажите о бизнесе, нужных разделах и примерах, которые нравятся.</p></div></li>
+      <li><span class="step">02</span><div><h3 class="d-s">Исполнение</h3><p>Собираю страницу и показываю результат. Не понравилось — расходимся, вы ничего не должны.</p></div></li>
+      <li><span class="step">03</span><div><h3 class="d-s">Ваша оценка</h3><p>Проверяете тексты, цены и мобильную версию. Оплата после сдачи, когда результат устраивает.</p></div></li>
+      <li><span class="step">04</span><div><h3 class="d-s">Ваш сайт</h3><p>Передаю готовые файлы. Домен и хостинг оформляются на вас. Первый месяц меняю тексты, цены и фото бесплатно.</p></div></li>
+    </ol>
   </div>
 </section>
 
@@ -306,8 +318,14 @@
 </section>
 
 <!-- ====== КОНТАКТ ====== -->
-<section aria-labelledby="review"><div class="wrap"><div class="feedback">
-  <h2 class="d d-l" id="review">Ваш отзыв</h2></div></div></section>
+<section id="review" aria-labelledby="review-title"><div class="wrap"><div class="head"><h2 class="d d-l" id="review-title">Отзывы</h2></div>
+  <div class="review-marquee" aria-label="Пример блока отзывов"><div class="review-track" aria-hidden="true">
+    <article class="review-card"><h3>Ваш отзыв</h3><p>Здесь появится впечатление первого клиента.</p></article>
+    <article class="review-card"><h3>Ваш отзыв</h3><p>Здесь появится впечатление первого клиента.</p></article>
+    <article class="review-card"><h3>Ваш отзыв</h3><p>Здесь появится впечатление первого клиента.</p></article>
+    <article class="review-card"><h3>Ваш отзыв</h3><p>Здесь появится впечатление первого клиента.</p></article>
+  </div></div><p class="note">Первые реальные отзывы добавлю после завершённых проектов и согласия клиентов.</p>
+</div></section>
 <section id="kontakt" class="contact">
   <div class="wrap">
     <h2 class="d d-l">Напишите</h2>
